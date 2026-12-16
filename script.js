@@ -61,52 +61,7 @@ function copyToClipboard(resultOnly = true) {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    const resultsPanel = document.querySelector('.results-panel');
-    const dropdown = document.getElementById('scoreType');
-
-    function updateResultsPanelPosition() {
-        if (window.innerWidth > 960) {
-            // Desktop behavior
-            resultsPanel.style.position = 'sticky';
-            resultsPanel.style.top = '20px';
-            resultsPanel.style.bottom = '';
-            resultsPanel.style.transform = '';
-            resultsPanel.style.left = '';
-            resultsPanel.style.right = '';
-            resultsPanel.style.width = '';
-        } else {
-            // Mobile behavior
-            resultsPanel.style.position = 'fixed';
-            resultsPanel.style.bottom = 'max(16px, env(safe-area-inset-bottom))';
-            resultsPanel.style.top = '';  // Clear the top
-            resultsPanel.style.left = '16px';
-            resultsPanel.style.right = '16px';
-            resultsPanel.style.width = 'auto';
-            resultsPanel.style.transform = 'none';
-        }
-    }
-
-    window.addEventListener('resize', updateResultsPanelPosition);
-    updateResultsPanelPosition();  // Ensure the correct behavior is applied on load
-
-    // Hide results panel on mobile until a questionnaire is selected
-    dropdown.addEventListener('change', function() {
-        if (window.innerWidth <= 950) { // Ensure we are on mobile
-            if (this.value) { // If a valid selection is made
-                resultsPanel.style.display = 'block'; // Show the results panel
-            } else {
-                resultsPanel.style.display = 'none'; // Hide if no selection
-            }
-        }
-    });
-
-    // Optional: Handle window resize to hide the panel if resized to mobile without a selection
-    window.addEventListener('resize', function() {
-        if (window.innerWidth <= 950 && !dropdown.value) {
-            resultsPanel.style.display = 'none';
-        }
-    });
-    
+    loadScoreForm();
 });
 
 
