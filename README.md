@@ -1,55 +1,23 @@
-# ent-questionnaires
+# ENT Scoring Tools
 
+Lightweight, mobile-first clinical reference calculators hosted on GitHub Pages. Open a questionnaire, enter each response, then copy a score, summary or itemised report. Direct links use hashes (e.g. `#nose`, `#psq`). Favourites, recent tool names and copy format are stored locally; answers are held only in memory, and reset when leaving/reopening a questionnaire.
 
-**Medical Scoring Tool**
+Mobile uses a scrollable content region and a separate in-flow results bar, not a floating overlay. On wider screens the library and results sit beside the assessment. The app follows the system colour scheme, and a manifest/service worker provide installable/offline app support after a successful online visit on a supporting HTTPS browser. No patient identifiers, account, analytics or backend.
 
-This repository contains a simple web-based tool for calculating various medical scores, including the Epworth Sleepiness Scale, STOP-Bang Questionnaire, Nasal Obstruction Symptom Evaluation (NOSE), and EDTQ-7 (Eustachian Tube Dysfunction Questionnaire).
+## Scoring and sources
 
-**Important Notice**
+- **NOSE**: five items (0–4); sum × 5. Zero is a distinct result; severity bands follow Lipan & Most, 2013 ([DOI](https://doi.org/10.1001/jamafacial.2013.344)).
+- **Epworth**: eight items (0–3); sum (0–24). Interpretation follows [Asthma + Lung UK](https://www.asthmaandlung.org.uk/conditions/obstructive-sleep-apnoea-osa/epworth-sleepiness-scale).
+- **STOP-Bang**: eight yes/no items, adult updated screening criteria (including sex-specific neck circumference and the high-risk combined STOP criteria). [Official scoring sheet](https://www.stopbang.ca/translation/pdf/caeng.pdf).
+- **ETDQ-7**: seven 1–7 responses, total and mean. Corrected the former item set (ear symptoms during colds/sinusitis instead of dizziness); short descriptors prompt entry from the official form. Total 15 or higher exceeds the original 14.5 validation cut-off. [McCoul et al., 2012](https://doi.org/10.1002/lary.23223). A symptom score alone is not diagnostic.
+- **PSQ-SRBD**: the 22-item sleep-related breathing disorder scale of the Paediatric Sleep Questionnaire; not the entire PSQ. Enter the answers in official form order. Yes = 1; no = 0; unknown/missing excluded from the denominator. The fraction of yes answers amongst valid yes/no answers is reported (three decimals), and positive screening uses the unrounded fraction > 0.33. All 22 responses must be explicitly entered (unknown/missing is an available choice). If all are missing, no score is reported. A sparse set of valid responses warrants caution; screen results cannot diagnose or exclude OSA. [American Thoracic Society scoring summary](https://site.thoracic.org/assemblies/srn/sleep-related-questionnaires/psq); Chervin et al., Sleep Med 2000;1:21–32. [University of Michigan official form/licensing](https://available-inventions.umich.edu/product/sleep-related-breathing-disorder-scale-psq-srbd-scale-from-pediatric-sleep-questionnaire).
 
-**Personal Use Only**
+## Licensing and clinical use
 
-This tool is designed for personal use only. It is intended to assist with the calculation of medical scores in a convenient manner but should not be relied upon as a substitute for professional medical advice, diagnosis, or treatment.
+The PSQ-SRBD questionnaire wording is not included; use an appropriately licensed official form separately. The University of Michigan directs licensing requests to MAPI Research Trust. The software does not confer rights to any clinical instrument. Existing instrument content and newly corrected item descriptors must be reviewed against official forms and any applicable digital-use permissions before clinical deployment. This is a personal reference tool, not a formally validated clinical device, and scores should be checked before clinical decisions.
 
-**No Validation**
+## Development
 
-No formal validation or verification has been performed on the calculations provided by this tool. While the logic behind the score calculations is based on commonly accepted medical scoring systems, this tool has not been peer-reviewed, certified, or validated by any medical professionals or institutions.
+No build step or dependencies. Run `python -m http.server 8000` then open localhost:8000 for local development. Run `node --test tests/scores.test.js` for arithmetic, boundary and missing-data checks. The shared scoring module is `scores.js`; UI and persistence are in `script.js`. Browser acceptance checks before merging: all five calculators on phone and desktop, last item reachable above results, resize/rotate, copy formats, reset, dark mode, and offline launch. Actual iOS Safari installation/rendering still requires device testing.
 
-**Disclaimer**
-
-The designer of this tool assumes no responsibility for errors, inaccuracies, or outcomes resulting from its use. Any errors in calculation, or the misuse of the tool, are not the fault of the designer. Users are strongly encouraged to verify any calculations manually and consult with a qualified healthcare professional before making any medical decisions based on the results provided by this tool.
-
-**Usage Instructions**
-
-_Selecting a Score:_
-Upon loading the tool, select the desired medical score from the dropdown menu.
-_Entering Data:_
-Enter the required data for the selected score in the provided form. Each form corresponds to a different scoring system and has specific input fields.
-_Calculating the Score:_
-After entering all the required data, click the "Calculate Score" button to generate the score.
-_Copying the Result:_
-Once the score is displayed, you can copy the result to your clipboard by clicking the "Copy to Notes" button.
-
-**Scores Included**
-
-Epworth Sleepiness Scale
-STOP-Bang Questionnaire
-Nasal Obstruction Symptom Evaluation (NOSE)
-EDTQ-7 (Eustachian Tube Dysfunction Questionnaire)
-
-**Technical Details**
-
-This tool is built using basic HTML, CSS, and JavaScript.
-It is hosted via GitHub Pages and can be accessed directly through your browser.
-
-**License**
-
-This project is open-source and is licensed under the MIT License. You are free to use, modify, and distribute it, but remember that it comes without any warranty or guarantee of accuracy.
-
-**Final Note**
-
-Use this tool responsibly and always double-check your results. When in doubt, consult a medical professional.
-
-To Use This Tool
-Visit: [GitHub Pages Link] (replace with the actual link once published)
-
+Software is described as MIT licensed by the original repository README; third-party instrument rights are separate.
