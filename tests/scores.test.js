@@ -30,12 +30,7 @@ test('ETDQ-7 total mean and threshold',()=>{
  assert.match(calculate('edtq7',[3,2,2,2,2,2,2]).interpretation,/Above/);
  assert.equal(calculate('edtq7',Array(7).fill(7)).score,'49 / 49 · Mean 7.00');
 });
-test('PSQ excludes unknown, uses unrounded strict threshold, and rejects zero denominator',()=>{
- const a=(yes,no)=>[...Array(yes).fill(1),...Array(no).fill(0),...Array(22-yes-no).fill('unknown')];
- assert.equal(calculate('psq',a(0,0)).score,'Not calculable');
- assert.equal(calculate('psq',a(0,22)).score,'0.000 / 1');
- assert.equal(calculate('psq',a(22,0)).score,'1.000 / 1');
- assert.match(calculate('psq',a(7,15)).interpretation,/Below/);
- assert.match(calculate('psq',a(8,14)).interpretation,/Positive/);
- const r=calculate('psq',a(1,2));assert.equal(r.score,'0.333 / 1');assert.match(r.interpretation,/Positive/);assert.match(r.detail,/19 missing/);
+test('removed PSQ is no longer listed or calculable',()=>{
+ assert.equal(Object.hasOwn(definitions,'psq'),false);
+ assert.equal(calculate('psq',Array(22).fill(1)),null);
 });
