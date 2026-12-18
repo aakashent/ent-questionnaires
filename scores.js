@@ -1,7 +1,6 @@
 /* Scoring definitions. See README for instrument sources and licensing. */
 const numeric = (min, max) => Array.from({length:max-min+1}, (_,i) => ({value:min+i,label:String(min+i)}));
 const yesNo = [{value:1,label:'Yes'},{value:0,label:'No'}];
-const psqAnswers = [...yesNo,{value:'unknown',label:"Don't know / missing"}];
 const sum = values => values.reduce((a,b)=>a+b,0);
 const result = (score, interpretation, tone='neutral') => ({score,interpretation,tone});
 const definitions = {
@@ -27,14 +26,6 @@ const definitions = {
     questions:['Do you snore loudly (louder than talking or audible through closed doors)?','Do you often feel tired, fatigued or sleepy during the daytime?','Has anyone seen you stop breathing, choke or gasp during sleep?','Do you have or are you being treated for high blood pressure?','Is your BMI greater than 35 kg/m²?','Are you older than 50 years?','Large neck circumference: at least 43 cm in men or 41 cm in women?','Are you male?'],
     source:'https://www.stopbang.ca/translation/pdf/caeng.pdf',
     calculate:a=>{const s=sum(a);const high=s>=5||(sum(a.slice(0,4))>=2&&(a[4]===1||a[6]===1||a[7]===1));return result(s+' / 8',high?'High OSA screening risk':s<=2?'Low OSA screening risk':'Intermediate OSA screening risk',high?'high':s<=2?'low':'neutral')}
-  },
-  psq:{
-    name:'PSQ-SRBD', full:'Paediatric Sleep Questionnaire · SRBD scale', group:'Paediatric ENT', options:psqAnswers,
-    prompt:'Parent-report screening, ages 2–18. Transfer the responses from the official 22-item SRBD form in order. The licensed wording is not reproduced here.',
-    anchors:[], questions:Array.from({length:22},(_,i)=>'SRBD item '+(i+1)),
-    source:'https://available-inventions.umich.edu/product/sleep-related-breathing-disorder-scale-psq-srbd-scale-from-pediatric-sleep-questionnaire',
-    sourceLabel:'Obtain the official PSQ-SRBD form',
-    calculate:a=>{const yes=a.filter(v=>v===1).length;const no=a.filter(v=>v===0).length;const n=yes+no;if(!n)return result('Not calculable','No yes/no responses; missing answers are excluded.');const ratio=yes/n;return {...result(ratio.toFixed(3)+' / 1', (ratio>0.33?'Positive screen (>0.33)':'Below or equal to screening threshold (0.33)')+'. Screening only; does not establish or exclude OSA.',ratio>0.33?'high':'neutral'), detail:yes+' yes / '+n+' valid responses; '+(22-n)+' missing or unknown.',valid:true}}
   },
   edtq7:{
     name:'ETDQ-7', full:'Eustachian Tube Dysfunction Questionnaire', group:'Otology', options:numeric(1,7),
